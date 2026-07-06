@@ -11,7 +11,7 @@ interface LogoProps {
 function Logo({ size = 'md' }: LogoProps) {
   return (
     <img
-      src="/logo-long2.png"
+      src={`${import.meta.env.BASE_URL}logo-long2.png`}
       alt="Rideli"
       draggable={false}
       className={`${sizeClasses[size]} object-contain`}

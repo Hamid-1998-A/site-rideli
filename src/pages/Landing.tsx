@@ -108,7 +108,7 @@ function Landing() {
 
           <div className="hidden md:block">
             <img
-              src="/hero-image.png"
+              src={`${import.meta.env.BASE_URL}hero-image.png`}
               alt="Aperçu de l'application Rideli"
               draggable={false}
               className="w-full h-auto object-contain"
