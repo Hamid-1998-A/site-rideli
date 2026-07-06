@@ -8,7 +8,7 @@
   }
 
   .btn-primary {
-    @apply bg-brand text-white rounded font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+    @apply bg-brand text-white rounded-full font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-primary:hover {
     background: #002952;
@@ -16,7 +16,7 @@
   }
 
   .btn-ghost {
-    @apply border-2 border-gray-300 text-[#333333] rounded font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95;
+    @apply border-2 border-gray-300 text-[#333333] rounded-full font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95;
   }
   .btn-ghost:hover {
     border-color: #003366;
@@ -25,7 +25,7 @@
   }
 
   .btn-eco {
-    @apply bg-eco text-white rounded font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95;
+    @apply bg-eco text-white rounded-full font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95;
   }
   .btn-eco:hover {
     background: #43a047;

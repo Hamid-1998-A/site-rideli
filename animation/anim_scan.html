@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rideli — Scan NFC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#1a1a1a;display:flex;justify-content:center;align-items:center;min-height:100vh;font-family:'DM Sans',sans-serif;}
+#player-wrapper{display:flex;flex-direction:column;align-items:center;gap:16px;}
+#stage-clip{width:360px;height:640px;overflow:hidden;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.7);}
+#stage{width:1080px;height:1920px;transform-origin:top left;position:relative;overflow:hidden;background:#f4f4f8;font-family:'DM Sans',sans-serif;}
+#controls{display:flex;align-items:center;gap:12px;width:360px;}
+#btn-play{background:#fff;border:none;color:#111;font-size:13px;font-weight:700;padding:8px 18px;border-radius:24px;cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0;}
+#progress-wrap{flex:1;height:6px;background:rgba(255,255,255,0.15);border-radius:3px;cursor:pointer;}
+#progress-bar{height:100%;width:0%;background:#fff;border-radius:3px;pointer-events:none;transition:none;}
+#time-label{color:rgba(255,255,255,0.4);font-size:12px;width:36px;text-align:right;font-family:'DM Sans',sans-serif;}
+
+/* ── Grid ── */
+#sv-grid{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(160,160,160,0.32) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(160,160,160,0.32) 2px,transparent 2px),
+    linear-gradient(rgba(160,160,160,0.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(160,160,160,0.12) 1px,transparent 1px);
+  background-size:96px 96px,96px 96px,24px 24px,24px 24px;
+  animation:sv-grid-scroll 7s linear infinite;
+}
+@keyframes sv-grid-scroll{
+  from{background-position:0 0,0 0,0 0,0 0}
+  to{background-position:-96px 0,-96px 0,-24px 0,-24px 0}
+}
+#sv-vignette{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(ellipse 80% 70% at 50% 50%,
+    transparent 30%,rgba(244,244,248,0.5) 60%,rgba(244,244,248,0.9) 83%,#f4f4f8 100%);
+}
+#sv-glow{
+  position:absolute;width:900px;height:900px;border-radius:50%;
+  pointer-events:none;z-index:3;opacity:0;
+  top:50%;left:50%;transform:translate(-50%,-55%);
+}
+
+/* ── Flash ── */
+#flash{position:absolute;inset:0;z-index:999;opacity:0;background:#fff;pointer-events:none;}
+
+/* ── NFC rings ── */
+.nfc-ring{
+  position:absolute;border-radius:50%;border:4px solid #0B3B83;
+  opacity:0;transform:translate(-50%,-50%);
+}
+#s4-nfc{
+  position:absolute;left:540px;top:630px;
+  width:0;height:0;z-index:18;pointer-events:none;
+}
+
+/* ── Main téléphone ── */
+#s4-main{
+  position:absolute;left:50%;top:490px;
+  transform:translate(-50%,-50%);
+  width:580px;height:auto;
+  opacity:0;z-index:20;
+  filter:drop-shadow(0 20px 60px rgba(0,0,0,0.35));
+}
+
+/* ── Carte + éléments step ── */
+.s4-step{position:absolute;inset:0;opacity:0;}
+.s4-img-wrap{
+  position:absolute;left:50%;top:180px;
+  transform:translateX(-50%);
+  width:860px;height:900px;
+  overflow:visible;background:transparent;
+}
+.s4-img-wrap img{
+  width:100%;height:100%;
+  object-fit:contain;object-position:center center;
+  transform-origin:center center;
+  filter:drop-shadow(0 32px 80px rgba(0,0,0,0.22));
+}
+</style>
+</head>
+<body>
+<div id="player-wrapper">
+  <div id="stage-clip">
+    <div id="stage">
+      <div id="bg" style="position:absolute;inset:0;background:#f4f4f8;z-index:0;"></div>
+      <div id="sv-grid"></div>
+      <div id="sv-vignette"></div>
+      <div id="sv-glow"></div>
+      <div id="flash"></div>
+
+      <!-- Carte Rideli (Step 1) -->
+      <div class="s4-step" id="s4-s1">
+        <div class="s4-img-wrap" id="s4-s1-imgwrap">
+          <img id="s4-s1-img" src="video2/carte rideli sf.png" alt="Carte Rideli">
+        </div>
+      </div>
+
+      <!-- Main téléphone -->
+      <img id="s4-main" src="video2/main télephone.png" alt="Scan NFC">
+
+      <!-- NFC rings -->
+      <div id="s4-nfc">
+        <div class="nfc-ring" id="s4nfc1" style="width:350px;height:350px;left:0;top:0;"></div>
+        <div class="nfc-ring" id="s4nfc2" style="width:550px;height:550px;left:0;top:0;"></div>
+        <div class="nfc-ring" id="s4nfc3" style="width:750px;height:750px;left:0;top:0;"></div>
+        <div class="nfc-ring" id="s4nfc4" style="width:950px;height:950px;left:0;top:0;"></div>
+      </div>
+    </div>
+  </div>
+  <div id="controls">
+    <button id="btn-play">&#9654; Play</button>
+    <div id="progress-wrap"><div id="progress-bar"></div></div>
+    <div id="time-label">0:00</div>
+  </div>
+</div>
+
+<script src="_sfx/gsap.min.js"></script>
+<script>
+var DURATION = 3.5;
+
+function scaleStage() {
+  var r = document.getElementById('stage-clip').offsetWidth / 1080;
+  document.getElementById('stage').style.transform = 'scale(' + r + ')';
+}
+scaleStage();
+window.addEventListener('resize', scaleStage);
+
+var tl = gsap.timeline({ paused: true });
+
+/* ── Helpers (extraits de video5.html) ── */
+function doSnap(el, t) {
+  tl.to(el, { scale: 1.15, duration: 0.07, ease: 'power2.out' }, t);
+  tl.to(el, { scale: 1.0,  duration: 0.18, ease: 'back.out(2)' }, t + 0.07);
+}
+function doSquash(el, t) {
+  tl.to(el, { scaleX: 1.12, scaleY: 0.86, duration: 0.08 }, t);
+  tl.to(el, { scaleX: 1, scaleY: 1, duration: 0.22, ease: 'elastic.out(1, 0.5)' }, t + 0.08);
+}
+function doShake(el, t, a) {
+  a = a || 22;
+  tl.to(el, { x:  a,          duration: 0.045 }, t);
+  tl.to(el, { x: -a * 0.73,  duration: 0.045 }, t + 0.045);
+  tl.to(el, { x:  a * 0.45,  duration: 0.045 }, t + 0.090);
+  tl.to(el, { x:  0,          duration: 0.040 }, t + 0.135);
+}
+
+/* ══════════════════════════════════════
+   INIT — états cachés au départ
+══════════════════════════════════════ */
+tl.set('#sv-grid',    { opacity: 1 }, 0);
+tl.set('#sv-vignette',{ opacity: 1 }, 0);
+
+tl.set('#s4-s1',         { opacity: 1 },                              0);
+tl.set('#s4-s1-imgwrap', { opacity: 0, y: -600, scale: 1.1 },         0);
+tl.set('#s4-main',       { opacity: 0, x: 900, y: 260, rotation: 14, scale: 0.9 }, 0);
+tl.set(['#s4nfc1','#s4nfc2','#s4nfc3','#s4nfc4'], { opacity: 0, scale: 0.1 }, 0);
+
+/* Glow Rideli blue ambiant */
+tl.to('#sv-glow', {
+  opacity: 1, duration: 0.6,
+  background: 'radial-gradient(circle,rgba(11,59,131,0.20) 0%,transparent 70%)'
+}, 0);
+
+/* ══════════════════════════════════════
+   CARTE RIDELI — drop + squash + idle
+   (video5 t=14.10 → t=0.10)
+══════════════════════════════════════ */
+tl.to('#s4-s1-imgwrap', { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: 'expo.out' }, 0.10);
+doSquash('#s4-s1-imgwrap', 0.55);
+doShake('#s4-s1-imgwrap', 0.60, 14);
+/* Légère lévitation de la carte */
+tl.to('#s4-s1-imgwrap', { y: -14, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: 2 }, 0.60);
+
+/* ══════════════════════════════════════
+   MAIN TÉLÉPHONE — approche + impact scan
+   (video5 t=14.70 → t=0.70)
+══════════════════════════════════════ */
+/* Glisse depuis la droite vers la carte */
+tl.to('#s4-main', {
+  opacity: 1, x: 0, y: 0, rotation: 0, scale: 1,
+  duration: 0.72, ease: 'expo.out'
+}, 0.70);
+
+/* Microtremblements d'hésitation avant le scan */
+tl.to('#s4-main', { x: 16, y: -10, duration: 0.12, ease: 'sine.inOut' }, 1.34);
+tl.to('#s4-main', { x:  0, y:   0, duration: 0.09, ease: 'sine.inOut' }, 1.46);
+
+/* Impact — enfoncement physique */
+tl.to('#s4-main', { y:  22, scale: 0.97, duration: 0.08, ease: 'power2.out' }, 1.55);
+tl.to('#s4-main', { y:   0, scale: 1,    duration: 0.22, ease: 'back.out(2)' }, 1.63);
+
+/* Flash NFC bleu au contact */
+tl.to('#flash', { opacity: 0.45, background: '#e8f8ff', duration: 0.06 }, 1.55);
+tl.to('#flash', { opacity: 0, duration: 0.30, ease: 'power2.out' }, 1.61);
+
+/* Glow burst bleu */
+tl.to('#sv-glow', {
+  opacity: 0.9,
+  background: 'radial-gradient(circle,rgba(11,59,131,0.55) 0%,transparent 65%)',
+  duration: 0.12
+}, 1.55);
+tl.to('#sv-glow', { opacity: 0.2, duration: 0.55 }, 1.67);
+
+/* ══════════════════════════════════════
+   NFC RINGS — déclenchées par l'impact
+   (video5 t=15.60 → t=1.60)
+══════════════════════════════════════ */
+var s4NfcRings = ['#s4nfc1','#s4nfc2','#s4nfc3','#s4nfc4'];
+s4NfcRings.forEach(function(id, i) {
+  var t = 1.60 + i * 0.22;
+  tl.set(id, { opacity: 0, scale: 0.1 }, t - 0.01);
+  tl.to(id,  { scale: 1, opacity: 0.6, duration: 0.35, ease: 'power2.out' }, t);
+  tl.to(id,  { opacity: 0, scale: 1.4, duration: 0.55, ease: 'power2.in'  }, t + 0.35);
+});
+
+/* ══════════════════════════════════════
+   MAIN — recule + exit
+   (video5 t=15.86 → t=1.86)
+══════════════════════════════════════ */
+tl.to('#s4-main', { y: -70, x: 60,  scale: 1.04, duration: 0.18, ease: 'power2.out' }, 1.86);
+tl.to('#s4-main', {
+  opacity: 0, y: -600, x: 300, rotation: -8, scale: 0.85,
+  duration: 0.36, ease: 'power2.in'
+}, 2.04);
+
+
+/* Pad to full duration */
+tl.to('#stage', { duration: 0.001 }, DURATION - 0.001);
+
+/* ══════════════════════════════════════
+   PLAYER CONTROLS
+══════════════════════════════════════ */
+var playing = false, rafId = null;
+
+function tick() {
+  if (!playing) return;
+  var p = tl.progress();
+  document.getElementById('progress-bar').style.width = (p * 100) + '%';
+  var t = p * DURATION;
+  var m = Math.floor(t / 60), s = Math.floor(t % 60);
+  document.getElementById('time-label').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+  if (p < 1) {
+    rafId = requestAnimationFrame(tick);
+  } else {
+    playing = false;
+    document.getElementById('btn-play').textContent = '&#x21BA; Replay';
+    cancelAnimationFrame(rafId);
+  }
+}
+
+document.getElementById('btn-play').addEventListener('click', function() {
+  if (tl.progress() >= 1) {
+    tl.seek(0);
+    document.getElementById('progress-bar').style.width = '0%';
+    document.getElementById('time-label').textContent = '0:00';
+  }
+  if (playing) {
+    tl.pause(); playing = false;
+    this.textContent = '&#9654; Play';
+    cancelAnimationFrame(rafId);
+  } else {
+    tl.play(); playing = true;
+    this.textContent = '&#9646;&#9646; Pause';
+    rafId = requestAnimationFrame(tick);
+  }
+});
+
+document.getElementById('progress-wrap').addEventListener('click', function(e) {
+  var r = this.getBoundingClientRect();
+  var p = (e.clientX - r.left) / r.width;
+  tl.seek(p * DURATION);
+  document.getElementById('progress-bar').style.width = (p * 100) + '%';
+});
+</script>
+</body>
+</html>

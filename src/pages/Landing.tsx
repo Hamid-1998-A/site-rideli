@@ -1,16 +1,72 @@
+import { useEffect, useState } from 'react'
 import {
+  ArrowRight,
   BarChart3,
+  Briefcase,
   Calculator,
+  Clock,
   Languages,
   PhoneCall,
+  Plane,
   QrCode,
   Eye,
   RefreshCw,
+  Star,
+  TrainFront,
   Wallet,
   Zap,
 } from 'lucide-react'
 import Logo from '../components/Logo'
 import Navbar from '../components/Navbar'
+import ScanAnimation from '../components/ScanAnimation'
+
+const floatingTags = [
+  { label: 'VTC', dot: 'bg-eco', className: 'top-0 left-1/2 -translate-x-1/2' },
+  { label: 'Taxi Moto', dot: 'bg-blue-500', className: 'top-11 left-0' },
+  { label: 'Taxi', dot: 'bg-orange-400', className: 'top-9 right-0' },
+]
+
+const serviceTags = [
+  { icon: Plane, label: 'Aéroport' },
+  { icon: TrainFront, label: 'Gare' },
+  { icon: Briefcase, label: 'Trajets pro' },
+  { icon: Clock, label: 'Mise à dispo' },
+]
+
+const rotatingWords = ['Scan', 'Réservation', 'Client fidèle']
+
+const avatars = [
+  'partenaire-1.png',
+  'partenaire-2.png',
+  'partenaire-3.png',
+  'partenaire-4.png',
+]
+
+function RotatingWord() {
+  const [index, setIndex] = useState(0)
+  const [visible, setVisible] = useState(true)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setVisible(false)
+      window.setTimeout(() => {
+        setIndex((i) => (i + 1) % rotatingWords.length)
+        setVisible(true)
+      }, 200)
+    }, 2200)
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <span
+      className={`inline-block font-heading font-black text-brand transition-opacity duration-200 ${
+        visible ? 'opacity-100' : 'opacity-0'
+      }`}
+    >
+      {rotatingWords[index]}
+    </span>
+  )
+}
 
 const legalLinks = [
   { label: 'Confidentialité', href: 'https://pro.rideli.fr/privacy' },
@@ -76,34 +132,99 @@ function Landing() {
 
       <section className="flex-1 flex items-center bg-[#F2F6FF] px-4 py-16">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center w-full">
-          <div>
-            <span className="inline-block bg-eco-light text-eco-dark border border-eco/30 rounded-full px-4 py-1 text-xs font-sans font-semibold tracking-wide">
+          <div className="text-center md:text-left">
+            <div className="relative h-24 md:hidden">
+              {floatingTags.map(({ label, dot, className }) => (
+                <span
+                  key={label}
+                  className={`absolute inline-flex items-center gap-1.5 bg-white border border-gray-200 rounded-full px-3 py-1.5 text-xs font-sans font-semibold text-gray-700 shadow-sm ${className}`}
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
+                  {label}
+                </span>
+              ))}
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 bg-white border border-gray-200 rounded-full px-4 py-1.5 text-xs font-sans font-semibold text-gray-800 shadow-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
               0% DE COMMISSION
             </span>
 
             <h1 className="font-heading font-black text-4xl md:text-6xl text-gray-900 mt-6">
               Tes clients, Tes{' '}
               <span
-                className="italic font-bold"
+                className="italic font-bold text-brand"
                 style={{ fontFamily: 'Georgia, serif' }}
               >
                 tarifs.
               </span>
             </h1>
 
+            <p className="font-heading font-black text-2xl md:text-3xl mt-3">
+              <span
+                className="italic text-gray-900"
+                style={{ fontFamily: 'Georgia, serif' }}
+              >
+                1
+              </span>{' '}
+              <RotatingWord />
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-6">
+              {serviceTags.map(({ icon: Icon, label }) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center gap-1.5 bg-white border border-gray-200 rounded-full px-3 py-1.5 text-xs font-sans font-semibold text-gray-700 shadow-sm"
+                >
+                  <Icon size={14} className="text-gray-500" />
+                  {label}
+                </span>
+              ))}
+            </div>
+
             <p className="font-sans text-gray-600 text-lg mt-6">
               Les clients réservent directement sur ta page personnalisée, sans
               intermédiaire.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 mt-8">
-              <a href="https://pro.rideli.fr/shop" className="btn-primary">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 mt-8">
+              <a
+                href="https://pro.rideli.fr/shop"
+                className="btn-primary inline-flex items-center gap-2"
+              >
                 Commencer maintenant
+                <ArrowRight size={18} />
               </a>
               <a href="https://pro.rideli.fr/auth" className="btn-ghost">
                 Se connecter
               </a>
             </div>
+
+            <p className="font-sans text-sm text-gray-500 mt-4">
+              Configuration en 5 min · Sans application
+            </p>
+
+            <div className="flex items-center justify-center md:justify-start gap-3 mt-8">
+              <div className="flex -space-x-2">
+                {avatars.map((file) => (
+                  <img
+                    key={file}
+                    src={`${import.meta.env.BASE_URL}${file}`}
+                    alt=""
+                    draggable={false}
+                    className="w-8 h-8 rounded-full border-2 border-white object-cover"
+                  />
+                ))}
+              </div>
+              <div className="flex items-center gap-1 text-orange-400">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={16} fill="currentColor" strokeWidth={0} />
+                ))}
+              </div>
+            </div>
+            <p className="font-sans text-sm text-gray-500 mt-2">
+              La solution plébiscitée par les chauffeurs indépendants
+            </p>
           </div>
 
           <div className="hidden md:block">
@@ -113,6 +234,22 @@ function Landing() {
               draggable={false}
               className="w-full h-auto object-contain"
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-20">
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="font-heading font-black text-3xl md:text-4xl text-gray-900">
+            Réservez votre prochaine course en 1 scan
+          </h2>
+          <p className="font-sans text-gray-600 text-lg mt-4">
+            Collez le téléphone ou scannez le QR code : le client réserve en
+            quelques secondes.
+          </p>
+
+          <div className="mt-12">
+            <ScanAnimation />
           </div>
         </div>
       </section>
