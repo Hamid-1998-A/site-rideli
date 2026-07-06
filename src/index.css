@@ -1,0 +1,33 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer components {
+  .card {
+    @apply bg-white border border-gray-100 rounded-xl shadow-sm;
+  }
+
+  .btn-primary {
+    @apply bg-brand text-white rounded font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary:hover {
+    background: #002952;
+    box-shadow: 0 4px 14px rgba(0, 51, 102, 0.35);
+  }
+
+  .btn-ghost {
+    @apply border-2 border-gray-300 text-[#333333] rounded font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95;
+  }
+  .btn-ghost:hover {
+    border-color: #003366;
+    color: #003366;
+    background: rgba(0, 51, 102, 0.04);
+  }
+
+  .btn-eco {
+    @apply bg-eco text-white rounded font-sans font-semibold px-6 py-3 transition-all duration-300 ease-in-out active:scale-95;
+  }
+  .btn-eco:hover {
+    background: #43a047;
+  }
+}
