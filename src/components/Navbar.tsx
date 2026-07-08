@@ -5,7 +5,7 @@ function Navbar() {
   return (
     <header className="bg-white border-b border-gray-100 h-16 px-4 flex items-center justify-between">
       <a href="/">
-        <Logo size="md" />
+        <Logo size="xs" />
       </a>
       <nav className="flex items-center gap-3">
         <a
@@ -23,7 +23,7 @@ function Navbar() {
 
         <a
           href="https://pro.rideli.fr/auth"
-          className="btn-primary text-sm px-4 py-2 sm:hidden"
+          className="btn-primary text-sm px-4 py-2 whitespace-nowrap sm:hidden"
         >
           Se connecter
         </a>
