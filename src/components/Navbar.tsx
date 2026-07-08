@@ -1,7 +1,22 @@
-import { Menu } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Logo from './Logo'
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setMenuOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
   return (
     <header className="bg-white border-b border-gray-100 h-16 px-4 flex items-center justify-between">
       <a href="/">
@@ -27,13 +42,35 @@ function Navbar() {
         >
           Se connecter
         </a>
-        <button
-          type="button"
-          aria-label="Ouvrir le menu"
-          className="sm:hidden w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600"
-        >
-          <Menu size={18} />
-        </button>
+        <div className="relative sm:hidden" ref={menuRef}>
+          <button
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center text-gray-600"
+          >
+            {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+
+          {menuOpen && (
+            <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-2 z-50">
+              <Link
+                to="/blog"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2.5 font-sans text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand transition-all duration-300 ease-in-out"
+              >
+                Blog
+              </Link>
+              <a
+                href="https://pro.rideli.fr/aide"
+                className="block px-4 py-2.5 font-sans text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand transition-all duration-300 ease-in-out"
+              >
+                Aide
+              </a>
+            </div>
+          )}
+        </div>
       </nav>
     </header>
   )

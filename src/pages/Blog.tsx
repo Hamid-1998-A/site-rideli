@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
+import TrustBar from '../components/TrustBar'
 import { blogPosts } from '../data/blogPosts'
 
 const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
@@ -105,6 +106,7 @@ function Blog() {
         </div>
       </section>
 
+      <TrustBar />
       <Footer />
     </div>
   )
