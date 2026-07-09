@@ -23,6 +23,38 @@ function Navbar() {
         <Logo size="xs" />
       </a>
       <nav className="flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-6 mr-3">
+          <Link
+            to="/"
+            className="font-sans font-semibold text-sm text-[#333333] hover:text-brand transition-all duration-300 ease-in-out"
+          >
+            Accueil
+          </Link>
+          <Link
+            to="/blog"
+            className="font-sans font-semibold text-sm text-[#333333] hover:text-brand transition-all duration-300 ease-in-out"
+          >
+            Blog
+          </Link>
+          <Link
+            to="/comment-ca-marche"
+            className="font-sans font-semibold text-sm text-[#333333] hover:text-brand transition-all duration-300 ease-in-out"
+          >
+            Comment ça marche ?
+          </Link>
+          <Link
+            to="/notre-histoire"
+            className="font-sans font-semibold text-sm text-[#333333] hover:text-brand transition-all duration-300 ease-in-out"
+          >
+            Notre histoire
+          </Link>
+          <a
+            href="https://pro.rideli.fr/aide"
+            className="font-sans font-semibold text-sm text-[#333333] hover:text-brand transition-all duration-300 ease-in-out"
+          >
+            Aide
+          </a>
+        </div>
         <a
           href="https://pro.rideli.fr/auth"
           className="hidden sm:inline-block font-sans font-semibold text-sm text-[#333333] hover:text-brand transition-all duration-300 ease-in-out"
@@ -56,11 +88,32 @@ function Navbar() {
           {menuOpen && (
             <div className="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg py-2 z-50">
               <Link
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2.5 font-sans text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand transition-all duration-300 ease-in-out"
+              >
+                Accueil
+              </Link>
+              <Link
                 to="/blog"
                 onClick={() => setMenuOpen(false)}
                 className="block px-4 py-2.5 font-sans text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand transition-all duration-300 ease-in-out"
               >
                 Blog
+              </Link>
+              <Link
+                to="/comment-ca-marche"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2.5 font-sans text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand transition-all duration-300 ease-in-out"
+              >
+                Comment ça marche ?
+              </Link>
+              <Link
+                to="/notre-histoire"
+                onClick={() => setMenuOpen(false)}
+                className="block px-4 py-2.5 font-sans text-sm font-semibold text-gray-700 hover:bg-gray-50 hover:text-brand transition-all duration-300 ease-in-out"
+              >
+                Notre histoire
               </Link>
               <a
                 href="https://pro.rideli.fr/aide"

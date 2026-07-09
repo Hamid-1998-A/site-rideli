@@ -1,0 +1,183 @@
+<div class="rideli-how">
+<link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""> <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&amp;display=swap" rel="stylesheet"> <!-- HERO -->
+<div class="rh-hero">
+<span class="rh-hero__eyebrow">Comment ça marche</span>
+<h1 class="rh-hero__title">De la commande à la première réservation, en 4 étapes.</h1>
+<p class="rh-hero__sub">Aucune compétence technique. Aucune app à télécharger. Ça marche, c'est tout.</p>
+</div>
+<!-- PARCOURS CHAUFFEUR -->
+<div class="rh-section">
+<div class="rh-section__label">
+<span class="rh-section__icon"> <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 1 0-16 0"></path></svg> </span> <span>Parcours Chauffeur</span>
+</div>
+<h2 class="rh-section__title">Vous recevez, vous personnalisez, vous fidélisez.</h2>
+<div class="rh-steps">
+<!-- Étape 1 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">1</div>
+<div class="rh-step__connector"><br></div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">Commandez votre plaque</h3>
+<p class="rh-step__text">Choisissez votre pack sur rideli.fr et recevez votre plaque sous 48h à 72h directement chez vous.</p>
+</div>
+</div>
+<!-- Étape 2 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">2</div>
+<div class="rh-step__connector"><br></div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">Recevez votre lien d'activation</h3>
+<p class="rh-step__text">Un email avec votre lien de création de compte vous est envoyé après votre commande. Cliquez, créez votre mot de passe, c'est fait.</p>
+</div>
+</div>
+<!-- Étape 3 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">3</div>
+<div class="rh-step__connector"><br></div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">Personnalisez votre page vitrine</h3>
+<p class="rh-step__text">Ajoutez votre photo, votre nom, votre véhicule, vos zones desservies et définissez votre tarification. Votre page est prête en quelques minutes.</p>
+</div>
+</div>
+<!-- Étape 4 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">4</div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">Fixez votre plaque et commencez à fidéliser</h3>
+<p class="rh-step__text">Collez la plaque sur l'appui-tête, la vitre arrière ou le tableau de bord. Chaque passager qui scanne devient un client potentiel à vie.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- SÉPARATEUR -->
+<div class="rh-divider">
+<div class="rh-divider__line"><br></div>
+<div class="rh-divider__icon"><svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="#0B3B83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg></div>
+<div class="rh-divider__line"><br></div>
+</div>
+<!-- PARCOURS PASSAGER -->
+<div class="rh-section">
+<div class="rh-section__label rh-section__label--blue">
+<span class="rh-section__icon"> <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12" y2="18.01"></line></svg> </span> <span>Parcours Passager</span>
+</div>
+<h2 class="rh-section__title">Il scanne, il réserve, vous encaissez.</h2>
+<div class="rh-steps rh-steps--blue">
+<!-- Étape 1 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">1</div>
+<div class="rh-step__connector"><br></div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">Le passager scanne la plaque</h3>
+<p class="rh-step__text">Il pose son téléphone sur la plaque (NFC) ou scanne le QR code. Aucune application à télécharger, ça s'ouvre instantanément.</p>
+</div>
+</div>
+<!-- Étape 2 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">2</div>
+<div class="rh-step__connector"><br></div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">Il découvre votre page vitrine</h3>
+<p class="rh-step__text">Votre page s'affiche avec votre photo, votre véhicule et vos tarifs. Il peut enregistrer votre contact directement dans son téléphone en un clic pour vous recontacter à tout moment.</p>
+</div>
+</div>
+<!-- Étape 3 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">3</div>
+<div class="rh-step__connector"><br></div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">Le prix s'affiche automatiquement</h3>
+<p class="rh-step__text">Il entre son adresse de départ, son adresse d'arrivée, la date et l'heure souhaitées. L'estimation se calcule en temps réel selon votre tarification personnalisée. Pas de surprise, le client sait exactement combien ça coûte.</p>
+</div>
+</div>
+<!-- Étape 4 -->
+<div class="rh-step">
+<div class="rh-step__line">
+<div class="rh-step__number">4</div>
+</div>
+<div class="rh-step__content">
+<h3 class="rh-step__title">La réservation arrive sur votre WhatsApp</h3>
+<p class="rh-step__text">En un clic, la demande est envoyée directement sur votre WhatsApp avec tous les détails de la course. Vous pouvez également demander un acompte ou un paiement sécurisé via notre partenaire SumUp. Zéro intermédiaire, zéro commission.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- CTA FINAL -->
+<div class="rh-cta">
+<div class="rh-cta__box">
+<h2 class="rh-cta__title">Prêt à fidéliser vos passagers ?</h2>
+<p class="rh-cta__text">Commandez votre plaque et commencez à recevoir des réservations en direct sous 48h.</p>
+<div class="rh-cta__buttons">
+<a href="https://rideli.fr/products/plaque" class="rh-cta__btn rh-cta__btn--primary">Commander ma plaque →</a> <a href="https://rideli.fr" class="rh-cta__btn rh-cta__btn--secondary">Découvrir</a>
+</div>
+</div>
+</div>
+</div>
+<style>
+  .rideli-how{max-width:720px;margin:0 auto;padding:40px 16px 60px;font-family:'DM Sans',sans-serif;color:#1e293b}
+
+  /* HERO */
+  .rh-hero{text-align:center;margin-bottom:48px}
+  .rh-hero__eyebrow{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:#0B3B83;background:#e8f0fe;padding:5px 14px;border-radius:20px;margin-bottom:16px}
+  .rh-hero__title{font-size:26px;font-weight:700;color:#0f172a;line-height:1.25;margin:0 0 10px}
+  .rh-hero__sub{font-size:14px;color:#64748b;margin:0;line-height:1.5}
+
+  /* SECTION */
+  .rh-section{margin-bottom:40px}
+  .rh-section__label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#0f172a;background:#f1f5f9;padding:6px 14px;border-radius:8px;margin-bottom:12px}
+  .rh-section__label--blue{color:#0B3B83;background:#e8f0fe}
+  .rh-section__icon{display:flex;align-items:center}
+  .rh-section__title{font-size:22px;font-weight:700;color:#0f172a;margin:0 0 28px;line-height:1.3}
+
+  /* STEPS */
+  .rh-steps{display:flex;flex-direction:column;gap:0}
+  .rh-step{display:flex;gap:16px}
+  .rh-step__line{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:36px}
+  .rh-step__number{width:36px;height:36px;border-radius:50%;background:#0f172a;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .rh-steps--blue .rh-step__number{background:#0B3B83}
+  .rh-step__connector{width:2px;flex:1;background:#e2e8f0;margin:4px 0}
+  .rh-step__content{padding-bottom:28px}
+  .rh-step__title{font-size:16px;font-weight:700;color:#0f172a;margin:0 0 4px;line-height:1.3;padding-top:7px}
+  .rh-step__text{font-size:13.5px;color:#475569;margin:0;line-height:1.55}
+
+  /* DIVIDER */
+  .rh-divider{display:flex;align-items:center;gap:12px;margin:8px 0 40px;padding:0 20px}
+  .rh-divider__line{flex:1;height:1px;background:#e2e8f0}
+  .rh-divider__icon{width:40px;height:40px;border-radius:50%;background:#f0f7ff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+  /* CTA */
+  .rh-cta{margin-top:48px}
+  .rh-cta__box{background:#0f172a;border-radius:16px;padding:32px 24px;text-align:center}
+  .rh-cta__title{font-size:22px;font-weight:700;color:#fff;margin:0 0 8px}
+  .rh-cta__text{font-size:14px;color:#94a3b8;margin:0 0 24px;line-height:1.5}
+  .rh-cta__buttons{display:flex;flex-direction:column;gap:10px;align-items:center}
+  .rh-cta__btn{display:inline-block;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;text-align:center;width:100%;max-width:320px;transition:opacity .2s}
+  .rh-cta__btn:hover{opacity:.9}
+  .rh-cta__btn--primary{background:#0B3B83;color:#fff}
+  .rh-cta__btn--secondary{background:transparent;color:#94a3b8;border:1.5px solid #334155}
+  .rh-cta__btn--secondary:hover{color:#fff;border-color:#fff}
+
+  /* DESKTOP */
+  @media screen and (min-width:750px){
+    .rideli-how{padding:60px 24px 80px}
+    .rh-hero__title{font-size:34px}
+    .rh-section__title{font-size:26px}
+    .rh-cta__box{padding:48px 40px}
+    .rh-cta__title{font-size:26px}
+    .rh-cta__buttons{flex-direction:row;justify-content:center}
+    .rh-cta__btn{width:auto}
+  }
+</style>

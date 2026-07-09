@@ -16,6 +16,7 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import Footer from '../components/Footer'
 import Navbar from '../components/Navbar'
 import ScanAnimation from '../components/ScanAnimation'
@@ -297,6 +298,14 @@ function Landing() {
               </div>
             ))}
           </div>
+
+          <Link
+            to="/comment-ca-marche"
+            className="inline-flex items-center gap-1.5 font-sans font-semibold text-sm text-white hover:text-[#ADBFEB] transition-all duration-300 ease-in-out mt-8"
+          >
+            Voir le parcours complet, chauffeur et passager
+            <ArrowRight size={16} />
+          </Link>
         </div>
       </section>
 
